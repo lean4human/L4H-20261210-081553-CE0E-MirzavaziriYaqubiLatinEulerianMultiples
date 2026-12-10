@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081553-CE0E-MirzavaziriYaqubiLatinEulerianMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 5$ and every integer $k$ with $2\\le k\\le n-3$, there exists an order-$n$ Latin square $L$ whose total number of column ascents is $\\Sigma(L)=kn$.",
+          "title": "Mirzavaziri–Yaqubi Latin Eulerian conjecture on interior multiples",
+          "value": "Corollary 4.7 identifies the interior multiples of $n$ as the values missed by row permutations of the cyclic Latin square. Attaining these multiples completes the description of the possible total ascent counts."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 5$ 和每个满足 $2\\le k\\le n-3$ 的整数 $k$，都存在一个 $n$ 阶拉丁方 $L$，使其各列的上升数之和为 $\\Sigma(L)=kn$。",
+          "title": "Mirzavaziri–Yaqubi 拉丁欧拉猜想中的内部倍数",
+          "value": "推论 4.7 表明，对循环拉丁方重排行时，内部区间遗漏的恰为 $n$ 的倍数。证明这些倍数均可取到，即可完整刻画总上升数的取值集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madjid Mirzavaziri",
+          "Daniel Yaqubi"
+        ],
+        "locator": "§4, Remark 4.16(i), p. 11, the interior-multiples part of Conjecture 4.15 on p. 10.",
+        "path": "README.md",
+        "prior_credit": "Mirzavaziri and Yaqubi established the two unattainable values in Theorem 4.4 and identified the remaining interior multiples in Corollary 4.7. TrureTuring’s fixed theorem result proves that every one of those multiples is attained.",
+        "revision": "2c0f9e1b608f7d2d19454725c59418876a47b9fc",
+        "sha256": "4dbfe974f3bc3a1b4621c363dd1ca7fc1bbc5aa7eddb096b71344f56b05bc7be"
+      },
+      "state": "preparing",
+      "target_digest": "4d126f30e6d452b17d4dedefaf95148c33816f53f7382ffae28c76e6631d3a6a"
+    }
+  }
 }
