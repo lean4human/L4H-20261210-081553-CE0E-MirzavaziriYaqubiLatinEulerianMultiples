@@ -24,6 +24,30 @@
           "value": "推论四点七指出，循环拉丁方只重排行时无法取到阶数的内部倍数。证明这些倍数都可取到，就能填补作者指出的总上升数取值缺口。"
         }
       },
+      "review": {
+        "boundary_cases": "The two endpoints excluded by the strict source interval are unattainable by Theorem Four dot Four. Orders two through four have no target multiplier. In order five the multiplier is two and the requested total is ten. There is no comparison from the last row to the first.",
+        "correspondence": {
+          "conclusion": "For each admissible order and multiplier there is a Latin square at that order whose total number of column ascents is the product of the multiplier and the order.",
+          "correspondence": "Adding one to the zero-based row, column and symbol labels preserves the paper’s ordered labels and all strict comparisons. The two bijectivity conditions, the filtered finite set of adjacent pairs and the column sum implement the definitions directly.",
+          "definitions": "Definitions Two dot One through Two dot Three use square arrays with every symbol once per row and column and count strict increases between adjacent entries down each column. Definition Four dot One sums the column counts.",
+          "hypotheses": "The paper uses integer orders of at least two. Expressing the strict interval in terms of the integer multiplier gives a multiplier at least two and at most the order minus three, which is possible precisely from order five onward.",
+          "reviewer": "site-review-XYfQlEnvuSNSIAFdXY4kHntqljQz_CYv4wcepaUTvIY",
+          "scope": "The target covers the first explicit open item in Remark Four dot Sixteen. The preceding construction question further restricts the witness to a row-reordered cyclic square with a symbol transposition. The second item concerns unimodality of the count sequence.",
+          "source_statement": "Remark Four dot Sixteen, first item, on page eleven of Latin Eulerian Numbers asks whether every multiple of the order strictly between the two unattainable totals is attained by some Latin square. Corollary Four dot Seven on page eight lists these multiples explicitly."
+        },
+        "dependencies": "The manuscript is anchored at the source commit supplied in the review GET. The frozen target imports finite big operators from Mathlib. The statement uses the paper’s definitions and elementary conversions of bounds. The pinned proof citation is evidence for the separate proof submission.",
+        "domains": "Orders and multipliers can be natural numbers because both lower bounds force positivity. For each order, the rows, columns and symbols each range over a finite ordered set of that cardinality.",
+        "evidence": {
+          "audit_sha256": "3302be9a0c6f657f6bc9f5adc6eb12d9f000c802bfe848602c4c6c8149334386",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc16c2ad172b124365dc95ccccc4490ee1fee2d8687c0e0b639bddfc58755e61"
+        },
+        "nonvacuity": "For every admissible order the multiplier two lies in the allowed range. Table Four gives ten at order five, where there is exactly one target multiplier, and Proposition Four dot Thirteen supplies a finite-order verification.",
+        "preparer": "site-publication-f8790509647b400d541dcdfab571afc35cb0df32",
+        "reviewer": "site-review-XYfQlEnvuSNSIAFdXY4kHntqljQz_CYv4wcepaUTvIY",
+        "source_sha256": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a",
+        "target_digest": "4d126f30e6d452b17d4dedefaf95148c33816f53f7382ffae28c76e6631d3a6a"
+      },
       "source": {
         "authors": [
           "Madjid Mirzavaziri",
@@ -35,7 +59,7 @@
         "revision": "f8790509647b400d541dcdfab571afc35cb0df32",
         "sha256": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d126f30e6d452b17d4dedefaf95148c33816f53f7382ffae28c76e6631d3a6a"
     }
   }
