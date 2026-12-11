@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every integer $n\\ge 5$ and every integer $k$ with $2\\le k\\le n-3$",
+      "id": "order-and-multiplier",
+      "lean_fragment": "  ∀ n : ℕ, 5 ≤ n → ∀ k : ℕ, 2 ≤ k → k ≤ n - 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An order-$n$ Latin square is an $n\\times n$ array with symbols $1,\\ldots,n$ in which each symbol occurs exactly once in each row and each column.",
+      "id": "latin-square",
+      "lean_fragment": "def LatinEulerianInterior.IsLatin (n : ℕ) (L : Fin n → Fin n → Fin n) : Prop :=\n  (∀ i, Function.Bijective (L i)) ∧ (∀ c, Function.Bijective (fun i => L i c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In column $c$, an ascent occurs at row $i$ if $1\\le i<n$ and $L(i,c)<L(i+1,c)$.",
+      "id": "column-ascent",
+      "lean_fragment": "def LatinEulerianInterior.colAscents (n : ℕ) (L : Fin n → Fin n → Fin n)\n    (c : Fin n) : ℕ :=\n  ((Finset.range n).filter fun j =>\n    ∃ h : j + 1 < n, L ⟨j, Nat.lt_trans (Nat.lt_succ_self j) h⟩ c < L ⟨j + 1, h⟩ c).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Sigma(L)$ is the sum of these counts over all columns.",
+      "id": "total-column-ascents",
+      "lean_fragment": "def LatinEulerianInterior.totalAscents (n : ℕ) (L : Fin n → Fin n → Fin n) : ℕ :=\n  ∑ c, LatinEulerianInterior.colAscents n L c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists an order-$n$ Latin square $L$ whose total number of column ascents is $\\Sigma(L)=kn$.",
+      "id": "attainment",
+      "lean_fragment": "    ∃ L : Fin n → Fin n → Fin n,\n      LatinEulerianInterior.IsLatin n L ∧ LatinEulerianInterior.totalAscents n L = k * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8790509647b400d541dcdfab571afc35cb0df32",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation makes the admissible orders and multipliers explicit and expresses attainment as the existence of a Latin square with the prescribed sum of column ascents.",
+      "credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the question in Latin Eulerian Numbers. They proved that the two excluded totals are unattainable and identified which interior multiples are missed by row reordering of the cyclic square. A later proof formalized by Trureturing establishes attainment for every one of those multiples.",
+      "motivation": "Corollary Four dot Seven identifies the interior multiples of the order missed by row permutations of the cyclic Latin square. Attaining them would fill the remaining gaps in total ascent counts identified by the authors.",
+      "statement": "Prove that for every integer $n\\ge 5$ and every integer $k$ with $2\\le k\\le n-3$, there exists an order-$n$ Latin square $L$ whose total number of column ascents is $\\Sigma(L)=kn$.",
+      "title": "Mirzavaziri–Yaqubi Latin Eulerian conjecture on interior multiples"
+    },
+    "zh": {
+      "contribution": "Lean 表述明确给出阶数和乘数的范围，并把达到指定列上升总数写成一个拉丁方的存在性命题。",
+      "credit": "Madjid Mirzavaziri 和 Daniel Yaqubi 在《Latin Eulerian Numbers》中提出该问题。他们证明了两个端点总数不可取，也确定了循环拉丁方仅靠重排行所遗漏的内部倍数。Trureturing 的后续形式化证明建立了每个内部倍数的可达性。",
+      "motivation": "推论四点七指出，循环拉丁方只重排行时无法取到阶数的内部倍数。证明这些倍数都可取到，就能填补作者指出的总上升数取值缺口。",
+      "statement": "证明对每个整数 $n\\ge 5$ 和每个满足 $2\\le k\\le n-3$ 的整数 $k$，都存在一个 $n$ 阶拉丁方 $L$，使其各列的上升数之和为 $\\Sigma(L)=kn$。",
+      "title": "Mirzavaziri–Yaqubi 拉丁欧拉猜想中的内部倍数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081553-CE0E-MirzavaziriYaqubiLatinEulerianMultiples",
+  "review_scope": {
+    "boundary_cases": "The two endpoints excluded by the strict source interval are unattainable by Theorem Four dot Four. Orders two through four have no target multiplier. In order five the multiplier is two and the requested total is ten. There is no comparison from the last row to the first.",
+    "correspondence": {
+      "conclusion": "For each admissible order and multiplier there is a Latin square at that order whose total number of column ascents is the product of the multiplier and the order.",
+      "correspondence": "Adding one to the zero-based row, column and symbol labels preserves the paper’s ordered labels and all strict comparisons. The two bijectivity conditions, the filtered finite set of adjacent pairs and the column sum implement the definitions directly.",
+      "definitions": "Definitions Two dot One through Two dot Three use square arrays with every symbol once per row and column and count strict increases between adjacent entries down each column. Definition Four dot One sums the column counts.",
+      "hypotheses": "The paper uses integer orders of at least two. Expressing the strict interval in terms of the integer multiplier gives a multiplier at least two and at most the order minus three, which is possible precisely from order five onward.",
+      "reviewer": "site-review-XYfQlEnvuSNSIAFdXY4kHntqljQz_CYv4wcepaUTvIY",
+      "scope": "The target covers the first explicit open item in Remark Four dot Sixteen. The preceding construction question further restricts the witness to a row-reordered cyclic square with a symbol transposition. The second item concerns unimodality of the count sequence.",
+      "source_statement": "Remark Four dot Sixteen, first item, on page eleven of Latin Eulerian Numbers asks whether every multiple of the order strictly between the two unattainable totals is attained by some Latin square. Corollary Four dot Seven on page eight lists these multiples explicitly."
+    },
+    "dependencies": "The manuscript is anchored at the source commit supplied in the review GET. The frozen target imports finite big operators from Mathlib. The statement uses the paper’s definitions and elementary conversions of bounds. The pinned proof citation is evidence for the separate proof submission.",
+    "domains": "Orders and multipliers can be natural numbers because both lower bounds force positivity. For each order, the rows, columns and symbols each range over a finite ordered set of that cardinality.",
+    "nonvacuity": "For every admissible order the multiplier two lies in the allowed range. Table Four gives ten at order five, where there is exactly one target multiplier, and Proposition Four dot Thirteen supplies a finite-order verification.",
+    "preparer": "site-publication-f8790509647b400d541dcdfab571afc35cb0df32",
+    "reviewer": "site-review-XYfQlEnvuSNSIAFdXY4kHntqljQz_CYv4wcepaUTvIY",
+    "source_sha256": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a",
+    "target_digest": "4d126f30e6d452b17d4dedefaf95148c33816f53f7382ffae28c76e6631d3a6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madjid Mirzavaziri",
+      "Daniel Yaqubi"
+    ],
+    "locator": "§4, Remark 4.16(i), p. 11, the interior-multiples part of Conjecture 4.15 on p. 10.",
+    "path": "README.md",
+    "prior_credit": "Mirzavaziri and Yaqubi established the two unattainable values in Theorem 4.4 and identified the remaining interior multiples in Corollary 4.7. TrureTuring’s fixed theorem result proves that every one of those multiples is attained.",
+    "revision": "f8790509647b400d541dcdfab571afc35cb0df32",
+    "sha256": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a"
+  },
+  "source_digest": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a",
+  "sources": {
+    "README.md": {
+      "sha256": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.BigOperators\n\n/- Adapted from TrureTuring, D5/S3/Combinatorics/LatinEulerianDefs.lean,\n   at 1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\n/-- Each row and each column is a permutation of the symbols. -/\ndef LatinEulerianInterior.IsLatin (n : ℕ) (L : Fin n → Fin n → Fin n) : Prop :=\n  (∀ i, Function.Bijective (L i)) ∧ (∀ c, Function.Bijective (fun i => L i c))\n\n/-- Count strict ascents between consecutive rows in column `c`. -/\ndef LatinEulerianInterior.colAscents (n : ℕ) (L : Fin n → Fin n → Fin n)\n    (c : Fin n) : ℕ :=\n  ((Finset.range n).filter fun j =>\n    ∃ h : j + 1 < n, L ⟨j, Nat.lt_trans (Nat.lt_succ_self j) h⟩ c < L ⟨j + 1, h⟩ c).card\n\n/-- Sum the ascent counts over all columns. -/\ndef LatinEulerianInterior.totalAscents (n : ℕ) (L : Fin n → Fin n → Fin n) : ℕ :=\n  ∑ c, LatinEulerianInterior.colAscents n L c\n\n/-- Mirzavaziri–Yaqubi, arXiv:2609.25100v1, Remark 4.16(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n → ∀ k : ℕ, 2 ≤ k → k ≤ n - 3 →\n    ∃ L : Fin n → Fin n → Fin n,\n      LatinEulerianInterior.IsLatin n L ∧ LatinEulerianInterior.totalAscents n L = k * n\n",
+    "state": "preparing",
+    "target_digest": "4d126f30e6d452b17d4dedefaf95148c33816f53f7382ffae28c76e6631d3a6a"
+  },
+  "target_id": "proposition"
+}
