@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders two through four contribute no multiplier. The endpoint multipliers one and the order minus two are excluded by the strict interval.",
+      "clause": "order-and-multiplier",
+      "conclusion": "Each pair satisfying these weak multiplier bounds requires its own witness for the product equality in the conclusion.",
+      "definitions": "An interior multiple is the product of a positive order and an integer multiplier. The upper excluded endpoint equals the order times the order minus two.",
+      "dependencies": "The conversion follows from the positive order and the factorization stated in Corollary Four dot Seven.",
+      "hypotheses": "Dividing the strict interval by the positive order makes the multiplier strictly greater than one and strictly less than the order minus two. Integrality gives the two weak bounds in the target.",
+      "nonvacuity": "At order five both bounds equal two, and at every larger order two remains in range.",
+      "quantifiers": "The source asks for every order and every interior multiple at that order. Lean quantifies over the order before universally quantifying over the multiplier.",
+      "scope_and_credit": "The order range and multiplier bounds normalize the exact scope isolated by Mirzavaziri and Yaqubi in the first item of Remark Four dot Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last indices are included in both bijectivity obligations. Adding one to all finite indices gives the paper’s full one-based range.",
+      "clause": "latin-square",
+      "conclusion": "The two bijectivity conjuncts certify precisely the Latin-square property of the witness at the stated order.",
+      "definitions": "The curried array has ordered finite row, column and symbol domains. A row map and a column map being bijections gives each symbol exactly once in each.",
+      "dependencies": "This is Definition Two dot Two under the order-preserving relabelling from finite zero-based indices to the paper’s symbols.",
+      "hypotheses": "The witness has the order fixed by the outer quantifier. A bijective row and a bijective column use the common symbol set of cardinality equal to that order.",
+      "nonvacuity": "The row and column domains have at least five positions for every admissible order, so every witness must satisfy both families of constraints.",
+      "quantifiers": "For the chosen square the first conjunct quantifies over every row and the second over every column of the same order.",
+      "scope_and_credit": "Mirzavaziri and Yaqubi call for some Latin square in the first open item. The square has no additional cyclic or transposition constraint there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison is between the first and second rows. The last comparison ends at the last row. Its successor would lie outside the array.",
+      "clause": "column-ascent",
+      "conclusion": "Taking cardinality counts exactly the adjacent strict increases in the column read from top to bottom.",
+      "definitions": "In the filter, a row start belongs exactly when its successor is still in range and the symbol in that same column strictly increases.",
+      "dependencies": "Definitions Two dot One and Two dot Three apply ascent counting to a column read as a permutation.",
+      "hypotheses": "The successor bound ensures both row indices are valid. The proof of the first row bound is supplied through transitivity of the natural order.",
+      "nonvacuity": "For an admissible order there are at least four candidate adjacent row pairs per column, each subject to the same strict comparison.",
+      "quantifiers": "For each fixed column the filter ranges over possible adjacent row starts and counts each admissible start once.",
+      "scope_and_credit": "The paper’s statistic is columnwise and uses the given order on symbols. The same column index in both array accesses preserves this choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last columns are included. Each summand inherits the exclusion of the final row as a comparison start.",
+      "clause": "total-column-ascents",
+      "conclusion": "The result is one natural number for a square, which is the statistic compared with the prescribed multiple in the final equality.",
+      "definitions": "The summand is the number of valid adjacent strict increases in the corresponding column, so the sum is the total column-ascent statistic.",
+      "dependencies": "Definition Four dot One sums the column counts named in Definition Two dot Three. The frozen code uses Mathlib finite big operators for the sum.",
+      "hypotheses": "Every summand is a natural count associated to the same previously selected square and the same order.",
+      "nonvacuity": "The sum has at least five terms on each admissible order, and it evaluates the witness required by the attainment clause.",
+      "quantifiers": "The finite sum traverses every column exactly once after the square and its order have been selected.",
+      "scope_and_credit": "The target needs the statistic introduced by Mirzavaziri and Yaqubi. Their distribution counts squares with each statistic value and is used in the separate unimodality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two strict interval endpoints never enter the quantifiers. Order five requests the single witness total ten.",
+      "clause": "attainment",
+      "conclusion": "The positive direction proves the existence of a square at every prescribed total, equivalent to positivity of the paper’s count at that total.",
+      "definitions": "The witness must satisfy both row and column bijectivity and its sum of column-ascent counts is the prescribed product.",
+      "dependencies": "This result refers to the Latin-square and ascent-count definitions. The fixed Trureturing theorem proves the same quantified existence in the positive direction.",
+      "hypotheses": "The order and multiplier restrictions in the outer quantifiers are the only prerequisites for attainment in the first item of the remark.",
+      "nonvacuity": "The pair consisting of order five and multiplier two is admissible. The paper reports this case in Table Four and finite checks through order eleven.",
+      "quantifiers": "An existential quantifier over squares comes after the order and multiplier quantifiers. The witness may be selected for each admissible pair.",
+      "scope_and_credit": "The external authors stated this assertion as the first open item. The later pinned Trureturing declaration proves it. Unimodality is independently stated in the second item.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc16c2ad172b124365dc95ccccc4490ee1fee2d8687c0e0b639bddfc58755e61",
+  "repository": "lean4human/L4H-20261210-081553-CE0E-MirzavaziriYaqubiLatinEulerianMultiples",
+  "reviewer_operation": "site-review-XYfQlEnvuSNSIAFdXY4kHntqljQz_CYv4wcepaUTvIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors isolate attainment of the interior multiples in the first item of Remark Four dot Sixteen. The review covers the outer order and multiplier quantifiers, the equivalence with the strict source interval, the Latin-square witness and both bijectivity conditions, the adjacent strict comparisons in each column, the finite column sum, and the equality with the prescribed product. The smaller orders have an empty multiplier range. The second item concerns unimodality of the distribution, and the preceding question about a particular cyclic-square construction specifies a narrower witness family. Those are separately located in the original paper.",
+  "source_digest": "d351034beab0ff5abd7ebdb798a6bbcdca5510afa3593a69999e6bb43c701d1a",
+  "target_id": "proposition"
+}
